@@ -1,0 +1,274 @@
+//1.Find all the topics and tasks which are thought in the month of October//
+
+i)db.topics.find({
+  topic_date: { $gte: ISODate("2020-10-01"), $lte: ISODate("2020-10-31") }
+});
+
+ii)db.tasks.find({
+  task_date: { $gte: ISODate("2020-10-01"), $lte: ISODate("2020-10-31") }
+});
+
+// OUTPUT: 
+i) {
+  _id: ObjectId('692330b261bb864d4f51aa46'),
+  topic_name: 'HTML',
+  topic_date: 2020-10-02T00:00:00.000Z
+}
+{
+  _id: ObjectId('692330b261bb864d4f51aa47'),
+  topic_name: 'CSS',
+  topic_date: 2020-10-10T00:00:00.000Z
+}
+{
+  _id: ObjectId('692330b261bb864d4f51aa48'),
+  topic_name: 'JS',
+  topic_date: 2020-10-20T00:00:00.000Z
+}
+{
+  _id: ObjectId('692330b261bb864d4f51aa49'),
+  topic_name: 'React',
+  topic_date: 2020-10-28T00:00:00.000Z
+}
+
+ii){
+  _id: ObjectId('6923311e61bb864d4f51aa4a'),
+  user_id: ObjectId('69232eca61bb864d4f51aa3a'),
+  task_name: 'HTML Task',
+  task_date: 2020-10-03T00:00:00.000Z,
+  submitted: true
+}
+{
+  _id: ObjectId('6923311e61bb864d4f51aa4b'),
+  user_id: ObjectId('69232eca61bb864d4f51aa3b'),
+  task_name: 'CSS Task',
+  task_date: 2020-10-11T00:00:00.000Z,
+  submitted: false
+}
+{
+  _id: ObjectId('6923311e61bb864d4f51aa4c'),
+  user_id: ObjectId('69232eca61bb864d4f51aa3c'),
+  task_name: 'JS Task',
+  task_date: 2020-10-21T00:00:00.000Z,
+  submitted: false
+}
+{
+  _id: ObjectId('6923311e61bb864d4f51aa4d'),
+  user_id: ObjectId('69232eca61bb864d4f51aa3d'),
+  task_name: 'React Task',
+  task_date: 2020-10-29T00:00:00.000Z,
+  submitted: false
+}
+
+//2.Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020//
+
+db.company_drives.find({
+  drive_date: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") }
+});
+
+// OUTPUT:
+{
+  _id: ObjectId('6923319061bb864d4f51aa4e'),
+  company_name: 'Google',
+  drive_date: 2020-10-18T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3a')
+} 
+{
+  _id: ObjectId('6923319061bb864d4f51aa4f'),
+  company_name: 'Amazon',
+  drive_date: 2020-10-20T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3b')
+}
+{
+  _id: ObjectId('6923319061bb864d4f51aa50'),
+  company_name: 'Wipro',
+  drive_date: 2020-10-28T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3c')
+}
+{
+  _id: ObjectId('6923319061bb864d4f51aa51'),
+  company_name: 'Infosys',
+  drive_date: 2020-10-30T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3d')
+}
+
+//3.Find all the company drives and students who are appeared for the placement.//
+db.company_drives.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "user_id",
+      foreignField: "_id",
+      as: "student"
+    }
+  }
+]);
+
+// OUTPUT: 
+{
+  _id: ObjectId('6923319061bb864d4f51aa4e'),
+  company_name: 'Google',
+  drive_date: 2020-10-18T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3a'),
+  student: [
+    {
+      _id: ObjectId('69232eca61bb864d4f51aa3a'),
+      name: 'Arun',
+      email: 'arun@gmail.com',
+      batch: 'B42WD'
+    }
+  ]
+}
+{
+  _id: ObjectId('6923319061bb864d4f51aa4f'),
+  company_name: 'Amazon',
+  drive_date: 2020-10-20T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3b'),
+  student: [
+    {
+      _id: ObjectId('69232eca61bb864d4f51aa3b'),
+      name: 'Bala',
+      email: 'bala@gmail.com',
+      batch: 'B42WD'
+    }
+  ]
+}
+{
+  _id: ObjectId('6923319061bb864d4f51aa50'),
+  company_name: 'Wipro',
+  drive_date: 2020-10-28T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3c'),
+  student: [
+    {
+      _id: ObjectId('69232eca61bb864d4f51aa3c'),
+      name: 'Kiran',
+      email: 'kiran@gmail.com',
+      batch: 'B42WD'
+    }
+  ]
+}
+{
+  _id: ObjectId('6923319061bb864d4f51aa51'),
+  company_name: 'Infosys',
+  drive_date: 2020-10-30T00:00:00.000Z,
+  user_id: ObjectId('69232eca61bb864d4f51aa3d'),
+  student: [
+    {
+      _id: ObjectId('69232eca61bb864d4f51aa3d'),
+      name: 'Mani',
+      email: 'mani@gmail.com',
+      batch: 'B42WD'
+    }
+  ]
+}
+
+//4.Find the number of problems solved by the user in codekata//
+db.codekata.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "user_id",
+      foreignField: "_id",
+      as: "user"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      user: "$user.name",
+      problems_solved: 1
+    }
+  }
+]);
+
+
+// OUTPUT: 
+{
+  problems_solved: 120,
+  user: [
+    'Arun'
+  ]
+}
+{
+  problems_solved: 150,
+  user: [
+    'Bala'
+  ]
+}
+{
+  problems_solved: 200,
+  user: [
+    'Kiran'
+  ]
+}
+{
+  problems_solved: 300,
+  user: [
+    'Mani'
+  ]
+}
+
+//5.Find all the mentors with who has the mentee's count more than 15//
+
+db.mentors.find({ mentee_count: { $gt: 15 } });
+
+// OUTPUT:
+ {
+  _id: ObjectId('692331a161bb864d4f51aa53'),
+  mentor_name: 'Raj',
+  mentee_count: 20
+}
+{
+  _id: ObjectId('692331a161bb864d4f51aa54'),
+  mentor_name: 'Mohan',
+  mentee_count: 18
+}
+{
+  _id: ObjectId('692331a161bb864d4f51aa55'),
+  mentor_name: 'Deepa',
+  mentee_count: 25
+}
+
+//6.Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020//
+
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "attendance",
+      localField: "_id",
+      foreignField: "user_id",
+      as: "attendance"
+    }
+  },
+  {
+    $lookup: {
+      from: "tasks",
+      localField: "_id",
+      foreignField: "user_id",
+      as: "tasks"
+    }
+  },
+  {
+    $match: {
+      attendance: {
+        $elemMatch: {
+          status: "absent",
+          date: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") }
+        }
+      },
+      tasks: {
+        $elemMatch: {
+          submitted: false,
+          task_date: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") }
+        }
+      }
+    }
+  },
+  { $count: "total_users" }
+]);
+
+
+// OUTPUT: 
+
+{
+  total_users: 1
+}

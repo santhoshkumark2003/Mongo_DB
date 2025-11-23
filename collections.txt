@@ -1,0 +1,145 @@
+// USE DATABASE //
+use zenclass
+
+// OUTPUT: 
+switched to db zenclass
+
+// USERS COLLECTION //
+
+db.users.insertMany([
+  { name: "Arun",  email: "arun@gmail.com",  batch: "B42WD" },
+  { name: "Bala",  email: "bala@gmail.com",  batch: "B42WD" },
+  { name: "Kiran", email: "kiran@gmail.com", batch: "B42WD" },
+  { name: "Mani",  email: "mani@gmail.com",  batch: "B42WD" }
+]);
+
+// OUTPUT: 
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69232eca61bb864d4f51aa3a'),
+    '1': ObjectId('69232eca61bb864d4f51aa3b'),
+    '2': ObjectId('69232eca61bb864d4f51aa3c'),
+    '3': ObjectId('69232eca61bb864d4f51aa3d')
+  }
+}
+
+// CODEKATA COLLECTION //
+
+db.codekata.insertMany([
+  { user_id: ObjectId('69232eca61bb864d4f51aa3a'), problems_solved: 120 },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3b'), problems_solved: 150 },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3c'), problems_solved: 200 },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3d'), problems_solved: 300 }
+]);
+
+// OUTPUT:
+ {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69232f3561bb864d4f51aa3e'),
+    '1': ObjectId('69232f3561bb864d4f51aa3f'),
+    '2': ObjectId('69232f3561bb864d4f51aa40'),
+    '3': ObjectId('69232f3561bb864d4f51aa41')
+  }
+}
+
+// ATTENDANCE COLLECTION
+
+db.attendance.insertMany([
+  { user_id: ObjectId('69232eca61bb864d4f51aa3a'), date: ISODate("2020-10-16"), status: "absent" },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3b'), date: ISODate("2020-10-20"), status: "present" },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3c'), date: ISODate("2020-10-25"), status: "absent" },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3d'), date: ISODate("2020-10-30"), status: "present" }
+]);
+
+// OUTPUT: 
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6923308c61bb864d4f51aa42'),
+    '1': ObjectId('6923308c61bb864d4f51aa43'),
+    '2': ObjectId('6923308c61bb864d4f51aa44'),
+    '3': ObjectId('6923308c61bb864d4f51aa45')
+  }
+}
+
+// TOPICS COLLECTION //
+
+db.topics.insertMany([
+  { topic_name: "HTML",  topic_date: ISODate("2020-10-02") },
+  { topic_name: "CSS",   topic_date: ISODate("2020-10-10") },
+  { topic_name: "JS",    topic_date: ISODate("2020-10-20") },
+  { topic_name: "React", topic_date: ISODate("2020-10-28") }
+]);
+
+// OUTPUT:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('692330b261bb864d4f51aa46'),
+    '1': ObjectId('692330b261bb864d4f51aa47'),
+    '2': ObjectId('692330b261bb864d4f51aa48'),
+    '3': ObjectId('692330b261bb864d4f51aa49')
+  }
+}
+
+// TASKS COLLECTION //
+
+db.tasks.insertMany([
+  { user_id: ObjectId('69232eca61bb864d4f51aa3a'), task_name: "HTML Task",  task_date: ISODate("2020-10-03"), submitted: true },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3b'), task_name: "CSS Task",   task_date: ISODate("2020-10-11"), submitted: false },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3c'), task_name: "JS Task",    task_date: ISODate("2020-10-21"), submitted: false },
+  { user_id: ObjectId('69232eca61bb864d4f51aa3d'), task_name: "React Task", task_date: ISODate("2020-10-29"), submitted: false }
+]);
+
+// OUTPUT: 
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6923311e61bb864d4f51aa4a'),
+    '1': ObjectId('6923311e61bb864d4f51aa4b'),
+    '2': ObjectId('6923311e61bb864d4f51aa4c'),
+    '3': ObjectId('6923311e61bb864d4f51aa4d')
+  }
+}
+
+// COMPANY_DRIVES COLLECTION //
+
+db.company_drives.insertMany([
+  { company_name: "Google",  drive_date: ISODate("2020-10-18"), user_id: ObjectId('69232eca61bb864d4f51aa3a') },
+  { company_name: "Amazon",  drive_date: ISODate("2020-10-20"), user_id: ObjectId('69232eca61bb864d4f51aa3b') },
+  { company_name: "Wipro",   drive_date: ISODate("2020-10-28"), user_id: ObjectId('69232eca61bb864d4f51aa3c') },
+  { company_name: "Infosys", drive_date: ISODate("2020-10-30"), user_id: ObjectId('69232eca61bb864d4f51aa3d') }
+]);
+
+// OUTPUT: 
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6923319061bb864d4f51aa4e'),
+    '1': ObjectId('6923319061bb864d4f51aa4f'),
+    '2': ObjectId('6923319061bb864d4f51aa50'),
+    '3': ObjectId('6923319061bb864d4f51aa51')
+  }
+}
+
+// MENTORS COLLECTION //
+
+db.mentors.insertMany([
+  { mentor_name: "Kumar", mentee_count: 10 },
+  { mentor_name: "Raj",   mentee_count: 20 },
+  { mentor_name: "Mohan", mentee_count: 18 },
+  { mentor_name: "Deepa", mentee_count: 25 }
+]);
+
+// OUTPUT: 
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('692331a161bb864d4f51aa52'),
+    '1': ObjectId('692331a161bb864d4f51aa53'),
+    '2': ObjectId('692331a161bb864d4f51aa54'),
+    '3': ObjectId('692331a161bb864d4f51aa55')
+  }
+}
